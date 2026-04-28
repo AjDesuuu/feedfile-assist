@@ -1,0 +1,13 @@
+# Build artifact
+deploy_aibuilder.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+
+# Local env
+.env
+local.settings.json

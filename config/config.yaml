@@ -1,0 +1,92 @@
+# ── iOrderEntry Configuration ──
+# Paths are relative to the project root directory.
+
+paths:
+  pdf_input: "pdf_samples"
+  csv_dir: "csv"
+  output_dir: "output"
+  unmapped_file: "csv/MAPPINGS/unmapped.csv"
+
+# Delivery offset: days before requested delivery for Req. Ship
+delivery_ship_offset_days: 7
+
+# ── Entity-specific configuration ──
+# Each entity has its own mapping files, defaults, and output columns.
+# Entity is auto-detected from the buyer name in the PO.
+
+entities:
+  ETS:
+    mapping_file: "csv/MAPPINGS/mapping.csv"
+    price_region_file: "csv/MAPPINGS/price_region.csv"
+    defaults:
+      order_type: "INTERCO_EXPORT"
+      admin: "ETS CUSTOMER SERVICE"
+      currency: "USD"
+      end_user_name: "TO BE DETERMINED"
+      end_user_party_site: "497958"
+      end_use: "Other"
+      shipping_terms: "INCO2020: EXW"
+      named_place: "Laredo, TX"
+      inland_carrier_frt_terms: "COLLECT"
+      inland_carrier_collect_acct: ""
+      shipping_instructions: ""
+      payment_terms: ""
+      checkpoint_party_type: "Intercompany Order"
+      kind_of_business: "KB3.3"
+      order_tier: "TIER0"
+      pricing_region: ""
+      end_use_detail: ""
+      internal_proj_name_no: ""
+      system_id: ""
+    line_item_defaults:
+      warehouse: "RAF"
+      manual_modifier_name: "Manual Price Adjustment|NEWPRICE"
+    # Fields always taken from defaults, ignoring any extracted value
+    force_defaults:
+      - end_user_party_site
+      - end_use
+      - named_place
+      - payment_terms
+      - shipping_terms
+      - pricing_region
+
+  PSS:
+    mapping_file: "csv/MAPPINGS/mapping.csv"
+    price_region_file: "csv/MAPPINGS/price_region.csv"
+    defaults:
+      order_type: "Standard_SDC"
+      admin: ""
+      currency: "USD"
+      end_user_name: "TO BE DETERMINED"
+      end_user_party_site: "497958"
+      end_use: "other"
+      shipping_terms: "Inco2020: CPT"
+      named_place: "SG"
+      inland_carrier_frt_terms: ""
+      inland_carrier_collect_acct: ""
+      shipping_instructions: ""
+      payment_terms: "NET30"
+      checkpoint_party_type: "Intercompany Order"
+      pricing_region: ""
+      end_use_detail: "Internal"
+      internal_proj_name_no: ""
+      system_id: ""
+    # Fields always taken from defaults, ignoring any extracted value
+    force_defaults:
+      - end_user_party_site
+      - named_place
+      - checkpoint_party_type
+      - payment_terms
+      - shipping_terms
+
+# LLM fallback (optional – requires Ollama running locally)
+llm:
+  enabled: true
+  model: "gemma4:31b-cloud"
+  verify_model: "gemma4:31b-cloud" # model used for output verification (can differ from extraction model)
+  endpoint: "http://localhost:11434/api/chat"
+  performance_log: "output/llm_performance.csv" # set to "" to disable
+
+# Logging
+logging:
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR

@@ -1,0 +1,30 @@
+# ── Mapping / Unmapped CSV schema ────────────────────────────────────────────
+#
+# This is the list of columns used in:
+#   csv/MAPPINGS/mapping.csv
+#   csv/MAPPINGS/unmapped.csv
+#
+# The code reads this list automatically — you never need to touch a Python
+# file to add or reorder columns.
+#
+# HOW TO ADD A NEW COLUMN:
+#   1. Add the column name as a new entry below (order = CSV column order).
+#   2. Add the same column header to mapping.csv and unmapped.csv.
+#
+# NOTE: Do NOT rename existing columns here without also renaming them in
+#       mapping.csv, unmapped.csv, and config.yaml (if referenced there).
+
+mapping_columns:
+  - "Sold To (Customer Name)"
+  - "Business unit"
+  - "Address 1 (sold to)"
+  - "Ship to customer"
+  - "Ship to address1"
+  - "Ship to address2"
+  - "Ship to address number"
+  - "Bill to"
+  - "Bill to address"
+  - "Bill to number"
+  - "Customer Number"
+  - "Party Site"
+  - "pricing_region"

@@ -1,0 +1,6 @@
+# AI Builder function — no PDF parsing needed.
+# pdfplumber and python-dotenv are intentionally excluded to keep the
+# deployment package small.
+PyYAML>=6.0
+openpyxl>=3.1
+azure-functions>=1.18
